@@ -7,7 +7,7 @@ The page is static HTML and CSS with no framework or build step. A few Vercel Fu
 - `/q/<code>` records a QR scan.
 - `/api/book-request` stores an Adhkar book request and emails the book.
 - `/report` shows scans, requests and opt-ins by QR code.
-- `/donate`, `/masjids`, `/bottle` and `/ourplanet` (the Corporate page, formerly `/corporate`, which now redirects there) are the Kawthar campaign pages. `/api/kawthar` receives their forms (see [Kawthar pages](#kawthar-pages)).
+- `/donate`, `/masjids`, `/bottle` and `/ourplanet` (the Corporate page, formerly `/corporate`, which now redirects there) are the Kawthar campaign pages. `/api/kawthar` receives their forms (see [Kawthar pages](#kawthar-pages)). Opened directly, each one redirects (307, `?src=` kept) to its copy on the main site, for example https://adamfoundation.com/donate/. The redirect is skipped when the page is in a frame (`?embed=` or `Sec-Fetch-Dest: iframe`) and when Stripe returns a donor with `?donation=`, so embeds and in-flight donations still work. The rules are in `vercel.json`.
 
 Data is held in Supabase. Email is sent through Mandrill (Mailchimp Transactional), using the Foundation's existing account.
 

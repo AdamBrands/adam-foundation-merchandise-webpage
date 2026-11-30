@@ -8,7 +8,27 @@
   "redirects": [
     { "source": "/corporate", "destination": "/ourplanet", "permanent": true },
     { "source": "/corporate/", "destination": "/ourplanet", "permanent": true },
-    { "source": "/corporate/:path*", "destination": "/ourplanet/:path*", "permanent": true }
+    { "source": "/corporate/:path*", "destination": "/ourplanet/:path*", "permanent": true },
+    {
+      "source": "/:page(donate|masjids|bottle|ourplanet){/}?",
+      "missing": [
+        { "type": "query", "key": "embed" },
+        { "type": "query", "key": "donation" },
+        { "type": "header", "key": "sec-fetch-dest", "value": "i?frame" }
+      ],
+      "destination": "https://adamfoundation.com/:page/",
+      "permanent": false
+    },
+    {
+      "source": "/:page(donate|masjids|bottle|ourplanet)/index.html",
+      "missing": [
+        { "type": "query", "key": "embed" },
+        { "type": "query", "key": "donation" },
+        { "type": "header", "key": "sec-fetch-dest", "value": "i?frame" }
+      ],
+      "destination": "https://adamfoundation.com/:page/",
+      "permanent": false
+    }
   ],
   "rewrites": [
     { "source": "/q/:code", "destination": "/api/scan?code=:code" },
